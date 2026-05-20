@@ -1,0 +1,40 @@
+/* style.css */
+
+/* 1. 画面全体の背景やレイアウトを整える */
+body {
+    background-color: #f3f4f6; /* 薄いグレー */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* 2. 画像を包む枠（ブラインドの窓枠）の設定 */
+.image-container {
+    width: 600px;           /* 枠の横幅（画像と同じサイズにする） */
+    height: 0;              /* 最初は高さを0にして、完全に隠す */
+    overflow: hidden;       /* 枠からはみ出た画像は見えなくする */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* 綺麗な影（おまけ） */
+    border-radius: 8px;     /* 角を少し丸くする（おまけ） */
+    
+    /* 「高さ（height）」が変わる時、2秒かけて滑らかに変化させる */
+    transition: height 20s ease-out;
+}
+
+/* 3. 中に入っている画像自体の設定 */
+.image-container img {
+    display: block;         /* 画像の下にできる謎の隙間を消す */
+    width: 100%;            /* 枠の横幅にピッタリ合わせる */
+    height: auto;           /* 比率を崩さない */
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0); /* 画面上は1×1ピクセルの透明な点にして見えなくする */
+}
